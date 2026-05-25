@@ -1,0 +1,32 @@
+name: Python tests
+
+on: [push, pull_request]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    - name: Test with pytest
+      env:
+        STRIPE_MOCK: "true"
+        MOCK_LLM: "true"
+        USE_MOCK_MODEL: "true"
+        MOCK_DATA: "true"
+        # Provide a 32-byte secret for python-jwt/jwcrypto to pass tests
+        JWT_SECRET: "test_secret_that_is_at_least_32_bytes_long_for_hs256"
+      run: |
+        pytest --tb=short
