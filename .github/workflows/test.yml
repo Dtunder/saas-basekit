@@ -28,5 +28,6 @@ jobs:
         MOCK_DATA: "true"
         # Provide a 32-byte secret for python-jwt/jwcrypto to pass tests
         JWT_SECRET: "test_secret_that_is_at_least_32_bytes_long_for_hs256"
+        PYTHONPATH: .
       run: |
-        pytest --tb=short
+        python -m pytest tests/ --tb=short
