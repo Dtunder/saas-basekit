@@ -1,0 +1,8 @@
+streamlit
+fastapi
+python-jwt
+bcrypt
+stripe
+python-dotenv
+uvicorn
+pytest
