@@ -11,8 +11,9 @@ async def stripe_webhook(request: Request):
     payload = await request.body()
     sig_header = request.headers.get("stripe-signature", "")
 
-    # Normally we'd use endpoint secret, here using STRIPE_SECRET_KEY or a mock
-    endpoint_secret = os.environ.get("STRIPE_WEBHOOK_SECRET", "whsec_mock")
+    endpoint_secret = os.environ.get("STRIPE_WEBHOOK_SECRET")
+    if not endpoint_secret:
+        return JSONResponse(status_code=500, content={"error": "Server misconfigured: missing webhook secret."})
 
     result = webhook_handler(payload, sig_header, endpoint_secret)
 
